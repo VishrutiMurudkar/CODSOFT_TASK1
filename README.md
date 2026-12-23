@@ -57,6 +57,29 @@ The genres are heavily imbalanced. The top 4 genres (`drama`, `documentary`, `co
 
 The Mars survival plot got labeled `documentary` instead of `sci-fi`, probably because words like "NASA", "science", and "Mars" show up a lot in real space documentaries.
 
+## What the model learned (top predictive words)
+Inspecting the highest-weighted TF-IDF terms from the Linear SVM shows it picked up sensible signals:
+- **western:** ranch, sheriff, outlaw, outlaws, marshal, indians, gang, cowboy
+- **horror:** horror, vampire, evil, possessed, blood, terror, zombies, satan
+- **sci-fi:** alien, earth, time travel, aliens, scientist, future, government, space
+- **documentary:** documentary, interviews, portrait, years, history, documents, filmmaker, intimate
+- **game-show:** contestants, teams, contestant, quiz, game, answer, questions, win
+
+## Testing on my own plots (Top-3 scores)
+Instead of showing only a single label, I also checked the top 3 Linear SVM decision scores for each custom plot:
+
+| Plot | Top-3 Predictions (decision score) |
+| :--- | :--- |
+| "A lonely astronaut stranded on Mars must use science and grit to survive while NASA races to mount a rescue mission." | `documentary` (-0.187), `drama` (-0.383), `horror` (-0.658) |
+| "Two rival wedding planners accidentally book the same venue on the same weekend and fall in love while fixing the chaos." | `comedy` (0.670), `romance` (-0.706), `family` (-0.808) |
+| "A documentary crew follows deep-sea researchers exploring uncharted hydrothermal vents in the Pacific Ocean." | `documentary` (0.636), `short` (-0.841), `comedy` (-0.842) |
+
+Notice that even for its #1 guess on the Mars plot (`documentary`), the score is negative (`-0.187`), showing the model has low confidence when science/NASA vocabulary overlaps between fiction and documentaries.
+
+## Saved artifacts & visuals
+- `confusion_matrix_top10.png`: confusion matrix heatmap for the top 10 genres
+- `tfidf_vectorizer.joblib` & `linear_svm_genre_model.joblib`: saved vectorizer and trained Linear SVM
+
 ## Limitations
 - **Single-label data:** Real movies often fit more than one genre (like rom-com or sci-fi thriller), while this dataset only gives each movie one label.
 - **Class imbalance:** Small genres like `biography` and `history` get pulled into `drama` and `documentary`.
