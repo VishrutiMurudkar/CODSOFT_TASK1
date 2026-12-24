@@ -14,7 +14,6 @@ def load_artifacts():
 vectorizer, model = load_artifacts()
 feature_names = np.array(vectorizer.get_feature_names_out())
 
-# Sidebar: Model summary
 with st.sidebar:
     st.header("About the Model")
     st.write("**Algorithm:** Linear SVM (`C=0.5`)")
@@ -26,7 +25,6 @@ with st.sidebar:
     st.metric("Macro F1", "0.3507")
     st.caption("CodSoft ML Internship — Task 1")
 
-# Sample plots
 SAMPLES = {
     "Rom-Com": "Two rival wedding planners accidentally book the same venue on the same weekend and fall in love while fixing the chaos.",
     "Western": "A lone sheriff arrives in a dusty border town to stop an outlaw gang terrorizing local ranchers.",
@@ -38,7 +36,6 @@ SAMPLES = {
 st.title("Movie Genre Classifier")
 st.write("Paste a movie plot summary (or pick a sample below) to see the top predicted genres and the words that drove the prediction.")
 
-# Quick sample buttons
 st.caption("Try a sample plot:")
 cols = st.columns(len(SAMPLES))
 if "plot_input" not in st.session_state:
@@ -90,12 +87,10 @@ if st.button("Predict Genre", type="primary"):
         else:
             st.success(f"Decision score: `{best_score:.3f}`")
 
-        # Top 3 breakdown
         st.markdown("### Top 3 Genres")
         for rank, i in enumerate(top_idx[:3], start=1):
             st.write(f"**{rank}. {model.classes_[i].title()}** — `{scores[i]:.3f}`")
 
-        # Bar chart of top 5 scores
         st.markdown("### Top 5 Decision Scores")
         chart_df = pd.DataFrame({
             "Genre": [model.classes_[i].title() for i in top_idx],
@@ -103,7 +98,6 @@ if st.button("Predict Genre", type="primary"):
         }).set_index("Genre")
         st.bar_chart(chart_df)
 
-        # Explainability: words from this plot pushing toward the top genre
         st.markdown(f"### Words Pushing Toward **{best_genre.title()}**")
         top_terms = get_top_contributing_terms(vec, best_idx, top_n=6)
         if top_terms:
