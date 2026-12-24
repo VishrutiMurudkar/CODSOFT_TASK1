@@ -17,7 +17,7 @@ The genres are heavily imbalanced. The top 4 genres (`drama`, `documentary`, `co
 3. Trained and compared three baseline models: Naive Bayes, Logistic Regression, and Linear SVM.
 4. Upgraded TF-IDF with word pairs (bigrams), sublinear term frequency scaling, `min_df=2`, and `max_features=100000`.
 5. Tested `class_weight="balanced"` to see how weighting rare genres affects the results.
-6. Looked at per-genre scores, the most confused genre pairs, and tested the final model on three plots I wrote myself.
+6. Analyzed per-genre scores, the most confused genre pairs, top predictive words, and tested the final model on three plots I wrote myself.
 
 ## Results (test set, 54,200 movies)
 
@@ -46,16 +46,6 @@ The genres are heavily imbalanced. The top 4 genres (`drama`, `documentary`, `co
   - `drama` -> `documentary` (1,114)
   - `documentary` -> `drama` (877)
   - `thriller` -> `drama` (741)
-
-## Testing on my own plots
-
-| Plot | Predicted Genre |
-| :--- | :--- |
-| "A lonely astronaut stranded on Mars must use science and grit to survive while NASA races to mount a rescue mission." | `documentary` |
-| "Two rival wedding planners accidentally book the same venue on the same weekend and fall in love while fixing the chaos." | `comedy` |
-| "A documentary crew follows deep-sea researchers exploring uncharted hydrothermal vents in the Pacific Ocean." | `documentary` |
-
-The Mars survival plot got labeled `documentary` instead of `sci-fi`, probably because words like "NASA", "science", and "Mars" show up a lot in real space documentaries.
 
 ## What the model learned (top predictive words)
 Inspecting the highest-weighted TF-IDF terms from the Linear SVM shows it picked up sensible signals:
@@ -90,6 +80,7 @@ Cross-validation for tuning `C`, multi-label classification, and trying pretrain
 
 ## Files
 - `movie-genre-classification.ipynb`: full notebook with code and outputs.
+- `confusion_matrix_top10.png`: confusion matrix heatmap for the top 10 genres.
 
 ## Tools
-Python, pandas, NumPy, scikit-learn, Kaggle Notebooks.
+Python, pandas, NumPy, scikit-learn, matplotlib, seaborn, joblib, Kaggle Notebooks.
